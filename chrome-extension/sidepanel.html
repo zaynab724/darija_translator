@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Darija Translator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; padding: 15px; }
+
+        header {
+            background: linear-gradient(135deg, #2c6e49, #52b788);
+            color: white; padding: 15px; border-radius: 12px;
+            margin-bottom: 15px; text-align: center;
+            box-shadow: 0 4px 10px rgba(44, 110, 73, 0.2);
+        }
+        header h1 { font-size: 18px; font-weight: 700; }
+        header p  { font-size: 11px; opacity: 0.9; margin-top: 4px; }
+
+        .card {
+            background: white; border-radius: 10px; padding: 15px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        label {
+            font-size: 11px; font-weight: 700; color: #555;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            display: block; margin-bottom: 8px;
+        }
+        textarea, input {
+            width: 100%; padding: 10px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 13px; font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        textarea { min-height: 100px; resize: vertical; }
+        input:focus, textarea:focus {
+            outline: none; border-color: #52b788;
+        }
+
+        .creds { display: flex; gap: 10px; }
+        .creds input { flex: 1; font-size: 12px; background: #fafafa; }
+
+        button {
+            width: 100%; padding: 12px;
+            background: linear-gradient(135deg, #2c6e49, #52b788);
+            color: white; border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 700; cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+        button:active { transform: scale(0.98); }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+
+        #result-card { margin-top: 15px; display: none; border: 1px solid #b7e4c7; }
+        #result-box {
+            background: #f0faf4; border-radius: 8px;
+            padding: 15px; font-size: 18px; line-height: 1.6;
+            direction: rtl; text-align: right; color: #1b4332;
+            font-weight: 600; min-height: 60px;
+        }
+
+        #status {
+            font-size: 12px; color: #666; text-align: center;
+            margin-top: 10px; min-height: 18px;
+        }
+        #status.error { color: #e63946; font-weight: bold; }
+        #status.loading { color: #2c6e49; font-style: italic; }
+
+        .copy-btn {
+            background: #e9ecef; color: #495057; font-size: 12px;
+            padding: 8px; margin-top: 10px; border: none; width: auto;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🇲🇦 Darija Translator</h1>
+    <p>Spring Boot + Gemini 3 Flash</p>
+</header>
+
+<div class="card">
+    <label for="inputText">English / French Text</label>
+    <textarea id="inputText" placeholder="Highlight text on a page or type here..."></textarea>
+</div>
+
+<div class="card">
+    <label>Authentication (Basic Auth)</label>
+    <div class="creds">
+        <input type="text"     id="username" value="student"   placeholder="User">
+        <input type="password" id="password" value="darija123" placeholder="Pass">
+    </div>
+</div>
+
+<button id="translateBtn">Translate to Darija</button>
+<p id="status"></p>
+
+<div class="card" id="result-card">
+    <label>Moroccan Darija</label>
+    <div id="result-box"></div>
+    <button class="copy-btn" id="copyBtn">📋 Copy Translation</button>
+</div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
